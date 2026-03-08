@@ -42,19 +42,22 @@
     .toggle-btn.active[data-type="buy"] { background-color: var(--profit-color); color: #fff; }
     .toggle-btn.active[data-type="sell"] { background-color: var(--loss-color); color: #fff; }
 
-    /* ★修正：iPhone特有のはみ出し防止 */
     .input-row { display: flex; gap: 10px; margin-bottom: 15px; }
     .input-group { flex: 1; min-width: 0; } 
     .input-group label { display: block; font-size: 12px; color: var(--text-sub); margin-bottom: 6px; }
     
     .input-group input {
+      display: block; /* ★追加：ブロック要素にして幅を強制適用 */
       width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px;
       border: 1px solid #3a3a3c; background-color: #000; color: #fff; font-size: 16px;
       -webkit-user-select: auto; user-select: auto;
-      max-width: 100%; /* これではみ出さなくなります */
+      max-width: 100%; min-width: 0;
+      
+      /* ★追加：iPhone特有の入力欄の初期デザインを完全にリセットする魔法 */
+      -webkit-appearance: none;
+      appearance: none;
     }
     
-    /* ★修正：ボタンの文字改行防止とサイズ調整 */
     .action-buttons { display: flex; gap: 8px; margin-top: 10px; }
     .save-btn {
       flex: 2; padding: 14px; border: none; border-radius: 8px;
@@ -65,12 +68,12 @@
     .cancel-btn {
       flex: 1; padding: 14px 4px; border: none; border-radius: 8px;
       background-color: #3a3a3c; color: #ffffff; font-size: 13px; font-weight: bold; cursor: pointer; display: none;
-      white-space: nowrap; /* 1行に収める魔法 */
+      white-space: nowrap; 
     }
     .delete-btn {
       flex: 1; padding: 14px 4px; border: 1px solid var(--profit-color); border-radius: 8px;
       background-color: transparent; color: var(--profit-color); font-size: 13px; font-weight: bold; cursor: pointer; display: none;
-      white-space: nowrap; /* 1行に収める魔法 */
+      white-space: nowrap; 
     }
 
     .holdings-list, .history-list { display: flex; flex-direction: column; gap: 10px; }
@@ -156,7 +159,7 @@
   <div class="section-title">保有中の銘柄</div>
   <div class="holdings-list" id="holdingsContainer"></div>
 
-  <div class="section-title">確定損益・履歴</div>
+  <div class="section-title">確定損益・履歴 (タップで編集)</div>
   <div class="tabs">
     <div class="tab active" onclick="changeTab('month')">月間</div>
     <div class="tab" onclick="changeTab('year')">年間</div>
