@@ -47,15 +47,19 @@
     .input-group label { display: block; font-size: 12px; color: var(--text-sub); margin-bottom: 6px; }
     
     .input-group input {
-      display: block; /* ★追加：ブロック要素にして幅を強制適用 */
+      display: block; 
       width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px;
       border: 1px solid #3a3a3c; background-color: #000; color: #fff; font-size: 16px;
       -webkit-user-select: auto; user-select: auto;
       max-width: 100%; min-width: 0;
-      
-      /* ★追加：iPhone特有の入力欄の初期デザインを完全にリセットする魔法 */
-      -webkit-appearance: none;
-      appearance: none;
+      -webkit-appearance: none; appearance: none;
+    }
+
+    /* ★今回追加したカレンダーのはみ出し防止の最強魔法 */
+    input[type="date"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
     }
     
     .action-buttons { display: flex; gap: 8px; margin-top: 10px; }
